@@ -1,17 +1,18 @@
 class Solution {
 public:
-    vector<int> plusOne(vector<int>& digits) {
-        int n=digits.size()-1;
+    vector<int> plusOne(vector<int>& nums) {
+        int n=nums.size()-1;
         for(int i=n;i>=0;i--)
         {
-            if(digits[i]<9)
+            if(nums[i]<9)
             {
-                digits[i]=digits[i]+1;
-                return digits;
+                nums[i]=nums[i]+1;
+                return nums;
             }
-            digits[i]=0;
+            nums[i]=0;
         }
-        digits.insert(digits.begin(),1);
-        return digits;
+        nums.insert(nums.begin(),1);
+        return nums;
+        
     }
 };
