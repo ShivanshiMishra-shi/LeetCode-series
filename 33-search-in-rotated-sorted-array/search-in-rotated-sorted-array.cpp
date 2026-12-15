@@ -1,24 +1,9 @@
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
-
-        //BruteForce appraoch
-        /*
-        for(int i=0;i<nums.size();i++)
-        {
-            if(nums[i]==target)
-            {
-                return i;
-            }
-        }
-        return -1;*/
-
-
-        //optimal Approach
-
-
+        int n=nums.size();
         int l=0;
-        int r=nums.size()-1;
+        int r=n-1;
         while(l<=r)
         {
             int mid=l+(r-l)/2;
@@ -47,7 +32,6 @@ public:
                 {
                     r=mid-1;
                 }
-
             }
         }
         return -1;
