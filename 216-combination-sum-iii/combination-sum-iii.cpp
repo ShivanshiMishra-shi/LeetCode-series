@@ -17,7 +17,7 @@ class Solution {
 public:
     vector<vector<int>> combinationSum3(int k, int n) {
         vector<vector<int>> res;
-        vector<int> cur;
+        vector<int>cur;
         solve(1, k, n, cur, res);
         return res;
     }
