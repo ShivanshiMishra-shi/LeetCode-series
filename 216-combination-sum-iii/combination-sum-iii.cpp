@@ -1,21 +1,24 @@
 class Solution {
-    void dfs(int start, int k, int remSum, vector<int>& cur, vector<vector<int>>& res) {
-        if ((int)cur.size() == k) {
-            if (remSum == 0) res.push_back(cur);
+    void solve(int num, int k, int remSum, vector<int>& cur, vector<vector<int>>& res) {
+        if (k == 0 && remSum == 0) {
+            res.push_back(cur);
             return;
         }
-        for (int i = start; i <= 9 && i <= remSum; ++i) {
-            cur.push_back(i);
-            dfs(i + 1, k, remSum - i, cur, res);
+        if (k == 0 || remSum < 0 || num > 9) {
+            return;
+        }
+        if (num <= remSum) {
+            cur.push_back(num);
+            solve(num + 1, k - 1, remSum - num, cur, res);
             cur.pop_back();
         }
+        solve(num + 1, k, remSum, cur, res);
     }
-
 public:
     vector<vector<int>> combinationSum3(int k, int n) {
         vector<vector<int>> res;
         vector<int> cur;
-        dfs(1, k, n, cur, res);
+        solve(1, k, n, cur, res);
         return res;
     }
 };
