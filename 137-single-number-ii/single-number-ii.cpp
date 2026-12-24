@@ -1,20 +1,25 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        int ans = 0;
-
-        for(int bit = 0; bit < 32; bit++) {
-            int count = 0;
-
-            for(int num : nums) {
-                if(num & (1 << bit))
+        int n=nums.size();
+        for(int i=0;i<n;i++)
+        {
+            int count=0;
+            for(int j=0;j<n;j++)
+            {
+                if(nums[j]==nums[i])
+                {
                     count++;
+                }
+
             }
-
-            if(count % 3 != 0)
-                ans = ans | (1 << bit);
+            if(count==1)
+            {
+                return nums[i];
+            }
         }
+        return -1;
 
-        return ans;
+        
     }
 };
