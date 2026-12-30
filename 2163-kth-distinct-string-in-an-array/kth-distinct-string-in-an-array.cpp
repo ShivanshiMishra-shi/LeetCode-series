@@ -1,22 +1,24 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        unordered_map<string,int>freq;
-        for(const string& s :arr)
+        int n=arr.size();
+        for(int i=0;i<n;i++)
         {
-            freq[s]++;
-        }
-        for(const string& s:arr)
-        {
-            if(freq[s]==1)
+            bool isDis=true;
+            for(int j=0;j<n;j++)
+            {
+                if(i != j && arr[i]==arr[j])
+                {
+                    isDis=false;
+                }
+            }
+            if(isDis)
             {
                 k--;
-                
-                    if(k==0)
-                    {
-                        return s;
-                    }
-                
+                if(k==0)
+                {
+                    return arr[i];
+                }
             }
         }
         return "";
